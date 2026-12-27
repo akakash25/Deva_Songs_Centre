@@ -47,9 +47,9 @@
     splashDismissed: false
   };
 
-  let state = loadJSON(STORAGE_KEY, defaultState);
-  state = { ...defaultState, ...state };
-  if ((state.themeVersion || 0) < 2) {
+  const rawState = loadJSON(STORAGE_KEY, null);
+  let state = { ...defaultState, ...(rawState || {}) };
+  if (!rawState || (rawState.themeVersion || 0) < 2) {
     state.theme = 'blossom';
     state.themeVersion = 2;
     saveState();
