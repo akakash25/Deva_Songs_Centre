@@ -558,15 +558,22 @@
   }
 
   // Web Audio API Setup (EQ + Visualizer + Ambient Mixer)
-  function ensureAudioContext() {
-    if (webAudioConnected) {
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-      return;
+  function ensureAudioContext(srcUrl = '', connectMedia = true) {
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
     }
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return;
-      audioCtx = new AudioCtx();
+      if (!audioCtx) audioCtx = new AudioCtx();
+
+      if (!connectMedia || webAudioConnected) return;
+
+      // Skip MediaElementAudioSourceNode for cross-origin URLs (e.g. APK WebView streaming from GitHub)
+      // or file:// protocol, because Web Audio zeroes out cross-origin <audio> without CORS.
+      const isCrossOrigin = /^https?:\/\//i.test(srcUrl) && !srcUrl.startsWith(location.origin);
+      if (isCrossOrigin || location.protocol === 'file:') return;
+
       analyser = audioCtx.createAnalyser();
       analyser.fftSize = 256;
       analyser.smoothingTimeConstant = 0.82;
@@ -1030,7 +1037,7 @@
       return;
     }
 
-    ensureAudioContext();
+    ensureAudioContext(song.src, true);
     currentId = id;
     loopA = null;
     loopB = null;
@@ -1083,7 +1090,8 @@
       if (songs.length) playTrack(songs[0].id);
       return;
     }
-    ensureAudioContext();
+    const song = getSong(currentId);
+    ensureAudioContext(song ? song.src : '', true);
     if (audio.paused) {
       audio.play().then(() => {
         isPlaying = true;
@@ -1579,7 +1587,7 @@
     const enterBtn = document.getElementById('enter-app-btn');
     if (enterBtn && gate) {
       enterBtn.addEventListener('click', () => {
-        ensureAudioContext();
+        ensureAudioContext('', false);
         launchBirthdayConfetti();
         gate.classList.add('hidden-gate');
         toast("Happy Birthday, Deva! Enjoy your songs 💖", 'cake');
