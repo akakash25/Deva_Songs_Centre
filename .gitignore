@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
+# Keep personal copyrighted audio files strictly local — never commit them
+*.mp3
+*.m4a
+*.wav
+*.ogg
+*.flac
+*.aac
+music/*.mp3
+music/*.m4a
+music/*.wav
+music/*.ogg
+music/*.flac
+music/*.aac
