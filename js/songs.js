@@ -13,7 +13,7 @@ window.AZURE_SONGS = [
     composer: "Vivek–Mervin",
     year: 2014,
     genre: "Romance",
-    src: "./music/nenjukulla-nee.mp3",
+    src: "./music/Nenjukulla%20Nee.mpeg",
     slug: "nenjukulla-nee",
     accent: "linear-gradient(135deg, #0ea5e9, #6366f1)",
     mood: "radial-gradient(circle at 20% 0%, rgba(14,165,233,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), var(--bg-base)"
@@ -26,7 +26,7 @@ window.AZURE_SONGS = [
     composer: "G. V. Prakash Kumar",
     year: 2026,
     genre: "Melody",
-    src: "./music/pattampoochi.mp3",
+    src: "./music/pattampoochi.mpeg",
     slug: "pattampoochi",
     accent: "linear-gradient(135deg, #ec4899, #8b5cf6)",
     mood: "radial-gradient(circle at 20% 0%, rgba(236,72,153,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(139,92,246,0.18), transparent 45%), var(--bg-base)"
@@ -39,7 +39,7 @@ window.AZURE_SONGS = [
     composer: "Sundar C. Babu",
     year: 2009,
     genre: "Kuthu",
-    src: "./music/aadungada.mp3",
+    src: "./music/Aadungada.mpeg",
     slug: "aadungada",
     accent: "linear-gradient(135deg, #f97316, #ef4444)",
     mood: "radial-gradient(circle at 20% 0%, rgba(249,115,22,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(239,68,68,0.18), transparent 45%), var(--bg-base)"
@@ -52,7 +52,7 @@ window.AZURE_SONGS = [
     composer: "Justin Prabhakaran",
     year: 2023,
     genre: "Romance",
-    src: "./music/vaa-senthaazhini.mp3",
+    src: "./music/Vaa%20Senthaazhini.mpeg",
     slug: "vaa-senthaazhini",
     accent: "linear-gradient(135deg, #06b6d4, #3b82f6)",
     mood: "radial-gradient(circle at 20% 0%, rgba(6,182,212,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(59,130,246,0.18), transparent 45%), var(--bg-base)"
@@ -65,7 +65,7 @@ window.AZURE_SONGS = [
     composer: "Barath Dhanasekar",
     year: 2024,
     genre: "Vibe",
-    src: "./music/sidu-sidu.mp3",
+    src: "./music/Sidu%20Sidu.mpeg",
     slug: "sidu-sidu",
     accent: "linear-gradient(135deg, #10b981, #06b6d4)",
     mood: "radial-gradient(circle at 20% 0%, rgba(16,185,129,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(6,182,212,0.18), transparent 45%), var(--bg-base)"
@@ -78,7 +78,7 @@ window.AZURE_SONGS = [
     composer: "Yuvan Shankar Raja",
     year: 2014,
     genre: "Romance",
-    src: "./music/kadhal-aasai.mp3",
+    src: "./music/Kadhal%20Aasai.mpeg",
     slug: "kadhal-aasai",
     accent: "linear-gradient(135deg, #f43f5e, #fb923c)",
     mood: "radial-gradient(circle at 20% 0%, rgba(244,63,94,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(251,146,60,0.18), transparent 45%), var(--bg-base)"
@@ -91,7 +91,7 @@ window.AZURE_SONGS = [
     composer: "Harris Jayaraj",
     year: 2001,
     genre: "Classic",
-    src: "./music/venmathi-venmathiye.mp3",
+    src: "./music/Venmathi%20Venmathiye.mpeg",
     slug: "venmathi-venmathiye",
     accent: "linear-gradient(135deg, #6366f1, #a855f7)",
     mood: "radial-gradient(circle at 20% 0%, rgba(99,102,241,0.24), transparent 45%), radial-gradient(circle at 85% 95%, rgba(168,85,247,0.18), transparent 45%), var(--bg-base)"
@@ -104,7 +104,7 @@ window.AZURE_SONGS = [
     composer: "Vijay Antony",
     year: 2010,
     genre: "Melody",
-    src: "./music/kan-irandil.mp3",
+    src: "./music/Kan%20Irandil.mpeg",
     slug: "kan-irandil",
     accent: "linear-gradient(135deg, #14b8a6, #6366f1)",
     mood: "radial-gradient(circle at 20% 0%, rgba(20,184,166,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), var(--bg-base)"
@@ -117,7 +117,7 @@ window.AZURE_SONGS = [
     composer: "Devi Sri Prasad",
     year: 2010,
     genre: "Soulful",
-    src: "./music/yaaro-en-nenjai.mp3",
+    src: "./music/Yaaro%20En%20Nenjai.mpeg",
     slug: "yaaro-en-nenjai",
     accent: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
     mood: "radial-gradient(circle at 20% 0%, rgba(59,130,246,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(29,78,216,0.2), transparent 45%), var(--bg-base)"
@@ -130,7 +130,7 @@ window.AZURE_SONGS = [
     composer: "Devi Sri Prasad",
     year: 2010,
     genre: "Vibe",
-    src: "./music/kannu-rendum-ranga-raattinam.mp3",
+    src: "./music/Kannu%20Rendum%20(Ranga%20Raattinam).mpeg",
     slug: "kannu-rendum-ranga-raattinam",
     accent: "linear-gradient(135deg, #d946ef, #6366f1)",
     mood: "radial-gradient(circle at 20% 0%, rgba(217,70,239,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), var(--bg-base)"
@@ -143,7 +143,7 @@ window.AZURE_SONGS = [
     composer: "Yuvan Shankar Raja",
     year: 2008,
     genre: "Soulful",
-    src: "./music/venmegam.mp3",
+    src: "./music/Venmegam.mpeg",
     slug: "venmegam",
     accent: "linear-gradient(135deg, #38bdf8, #818cf8)",
     mood: "radial-gradient(circle at 20% 0%, rgba(56,189,248,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(129,140,248,0.18), transparent 45%), var(--bg-base)"
@@ -156,7 +156,7 @@ window.AZURE_SONGS = [
     composer: "Santhosh Narayanan",
     year: 2014,
     genre: "Soulful",
-    src: "./music/aagayam-theepidicha.mp3",
+    src: "./music/Aagayam%20Theepidicha.mpeg",
     slug: "aagayam-theepidicha",
     accent: "linear-gradient(135deg, #f59e0b, #ef4444)",
     mood: "radial-gradient(circle at 20% 0%, rgba(245,158,11,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(239,68,68,0.18), transparent 45%), var(--bg-base)"
@@ -169,7 +169,7 @@ window.AZURE_SONGS = [
     composer: "D. Imman",
     year: 2015,
     genre: "Melody",
-    src: "./music/aanaalum-indha-mayakkam.mp3",
+    src: "./music/Aanaalum%20Indha%20Mayakkam.mpeg",
     slug: "aanaalum-indha-mayakkam",
     accent: "linear-gradient(135deg, #22d3ee, #0ea5e9)",
     mood: "radial-gradient(circle at 20% 0%, rgba(34,211,238,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(14,165,233,0.18), transparent 45%), var(--bg-base)"
@@ -182,7 +182,7 @@ window.AZURE_SONGS = [
     composer: "Vishal Chandrashekar",
     year: 2022,
     genre: "Romance",
-    src: "./music/kurumugil.mp3",
+    src: "./music/Kurumugil.mpeg",
     slug: "kurumugil",
     accent: "linear-gradient(135deg, #a855f7, #ec4899)",
     mood: "radial-gradient(circle at 20% 0%, rgba(168,85,247,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(236,72,153,0.18), transparent 45%), var(--bg-base)"
@@ -195,7 +195,7 @@ window.AZURE_SONGS = [
     composer: "Ghibran",
     year: 2013,
     genre: "Melody",
-    src: "./music/enthaaraa-enthaaraa.mp3",
+    src: "./music/Enthaaraa%20Enthaaraa.mpeg",
     slug: "enthaaraa-enthaaraa",
     accent: "linear-gradient(135deg, #34d399, #10b981)",
     mood: "radial-gradient(circle at 20% 0%, rgba(52,211,153,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(16,185,129,0.18), transparent 45%), var(--bg-base)"
@@ -208,7 +208,7 @@ window.AZURE_SONGS = [
     composer: "Santhosh Narayanan",
     year: 2016,
     genre: "Soulful",
-    src: "./music/aval.mp3",
+    src: "./music/Aval.mpeg",
     slug: "aval",
     accent: "linear-gradient(135deg, #fb7185, #c084fc)",
     mood: "radial-gradient(circle at 20% 0%, rgba(251,113,133,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(192,132,252,0.18), transparent 45%), var(--bg-base)"
@@ -221,7 +221,7 @@ window.AZURE_SONGS = [
     composer: "Harris Jayaraj",
     year: 2014,
     genre: "Vibe",
-    src: "./music/aathadi-aathadi.mp3",
+    src: "./music/Aathadi%20Aathadi.mpeg",
     slug: "aathadi-aathadi",
     accent: "linear-gradient(135deg, #0ea5e9, #14b8a6)",
     mood: "radial-gradient(circle at 20% 0%, rgba(14,165,233,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(20,184,166,0.18), transparent 45%), var(--bg-base)"
@@ -234,7 +234,7 @@ window.AZURE_SONGS = [
     composer: "R. P. Patnaik",
     year: 2003,
     genre: "Kuthu",
-    src: "./music/thiruvizhannu-vandha.mp3",
+    src: "./music/Thiruvizhannu%20Vandha.mpeg",
     slug: "thiruvizhannu-vandha",
     accent: "linear-gradient(135deg, #f97316, #facc15)",
     mood: "radial-gradient(circle at 20% 0%, rgba(249,115,22,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(250,204,21,0.16), transparent 45%), var(--bg-base)"
@@ -247,7 +247,7 @@ window.AZURE_SONGS = [
     composer: "Harris Jayaraj",
     year: 2009,
     genre: "Classic",
-    src: "./music/vizhi-moodi-yosithal.mp3",
+    src: "./music/Vizhi%20Moodi%20Yosithal.mpeg",
     slug: "vizhi-moodi-yosithal",
     accent: "linear-gradient(135deg, #818cf8, #38bdf8)",
     mood: "radial-gradient(circle at 20% 0%, rgba(129,140,248,0.24), transparent 45%), radial-gradient(circle at 85% 95%, rgba(56,189,248,0.18), transparent 45%), var(--bg-base)"

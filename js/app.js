@@ -727,7 +727,7 @@
 
   // Rendering
   function renderGenreChips() {
-    const genres = ['All', 'Local Ready', ...new Set(songs.map(s => s.genre))];
+    const genres = ['All', ...new Set(songs.map(s => s.genre))];
     genreChipsEl.innerHTML = genres.map(g =>
       `<button type="button" class="chip-btn" data-genre="${escapeHtml(g)}" aria-pressed="${g === activeGenre}">${escapeHtml(g)}</button>`
     ).join('');
@@ -735,9 +735,7 @@
 
   function getFilteredSongs() {
     let list = [...songs];
-    if (activeGenre === 'Local Ready') {
-      list = list.filter(s => isTrackReady(s.id));
-    } else if (activeGenre !== 'All') {
+    if (activeGenre !== 'All') {
       list = list.filter(s => s.genre === activeGenre);
     }
     if (searchQuery) {
@@ -756,7 +754,6 @@
       case 'artist': list.sort((a, b) => a.artist.localeCompare(b.artist)); break;
       case 'year': list.sort((a, b) => (b.year || 0) - (a.year || 0)); break;
       case 'plays': list.sort((a, b) => (state.playCounts[b.id] || 0) - (state.playCounts[a.id] || 0)); break;
-      case 'ready': list.sort((a, b) => Number(isTrackReady(b.id)) - Number(isTrackReady(a.id))); break;
       default: break;
     }
     return list;
@@ -779,9 +776,7 @@
       targetEl.innerHTML = list.map(s => {
         const active = s.id === currentId;
         const fav = state.favorites.includes(s.id);
-        const ready = isTrackReady(s.id);
         const plays = state.playCounts[s.id] || 0;
-        const links = getOfficialLinks(s);
         return `<article class="song-card ${active ? 'is-playing' : ''}" data-play-id="${s.id}" tabindex="0" aria-label="${escapeHtml(s.title)} by ${escapeHtml(s.artist)}">
           <div class="track-art" style="background:${s.accent};">
             <span>${escapeHtml(getInitials(s.title))}</span>
@@ -792,19 +787,11 @@
             <p class="track-artist">${escapeHtml(s.artist)}</p>
             <div class="track-badges">
               <span class="badge-mini">${escapeHtml(s.album)} (${s.year})</span>
-              <span class="badge-mini ${ready ? 'badge-ready' : 'badge-needs'}">${ready ? 'Local Ready' : 'Add MP3'}</span>
+              <span class="badge-mini">${escapeHtml(s.genre)}</span>
               ${plays > 0 ? `<span class="badge-mini">${plays}×</span>` : ''}
-            </div>
-            <div class="official-mini-links">
-              <a href="${links.ytMusic}" target="_blank" rel="noopener noreferrer" class="stream-chip" data-stop-prop="1" title="Listen on YouTube Music">YT Music</a>
-              <a href="${links.spotify}" target="_blank" rel="noopener noreferrer" class="stream-chip" data-stop-prop="1" title="Listen on Spotify">Spotify</a>
-              <a href="${links.jiosaavn}" target="_blank" rel="noopener noreferrer" class="stream-chip" data-stop-prop="1" title="Listen on JioSaavn">JioSaavn</a>
             </div>
           </div>
           <div class="track-actions">
-            <button type="button" class="action-icon-btn" data-attach-id="${s.id}" aria-label="Attach local MP3 for ${escapeHtml(s.title)}" title="Attach your own MP3">
-              <span class="material-icons-round" style="font-size:1.1rem;">${ready ? 'audio_file' : 'upload_file'}</span>
-            </button>
             <button type="button" class="action-icon-btn ${fav ? 'fav-active' : ''}" data-fav-id="${s.id}" aria-label="${fav ? 'Remove from favorites' : 'Add to favorites'}" title="Favorite">
               <span class="material-icons-round" style="font-size:1.1rem;">${fav ? 'favorite' : 'favorite_border'}</span>
             </button>
@@ -821,8 +808,7 @@
       targetEl.innerHTML = list.map((s, idx) => {
         const active = s.id === currentId;
         const fav = state.favorites.includes(s.id);
-        const ready = isTrackReady(s.id);
-        const dur = durationMap[s.id] ? fmtTime(durationMap[s.id]) : (ready ? 'Ready' : 'No MP3');
+        const dur = durationMap[s.id] ? fmtTime(durationMap[s.id]) : 'Ready';
         return `<div class="song-row ${active ? 'is-playing' : ''}" data-play-id="${s.id}" tabindex="0">
           <div class="row-idx">${active && isPlaying ? '<span class="material-icons-round" style="font-size:1.1rem;color:var(--accent);">equalizer</span>' : idx + 1}</div>
           <div style="display:flex;align-items:center;gap:0.65rem;min-width:0;">
@@ -832,13 +818,9 @@
               <p class="track-artist" style="font-size:0.72rem;">${escapeHtml(s.artist)} &bull; ${escapeHtml(s.album)} (${s.year})</p>
             </div>
           </div>
-          <div class="row-genre-col" style="display:flex;gap:0.35rem;flex-wrap:wrap;">
-            <span class="badge-mini">${escapeHtml(s.genre)}</span>
-            <span class="badge-mini ${ready ? 'badge-ready' : 'badge-needs'}">${ready ? 'Local' : 'Stream'}</span>
-          </div>
+          <div class="row-genre-col"><span class="badge-mini">${escapeHtml(s.genre)}</span></div>
           <div class="row-dur">${dur}</div>
           <div class="track-actions">
-            <button type="button" class="action-icon-btn" data-attach-id="${s.id}" title="Attach MP3"><span class="material-icons-round" style="font-size:1rem;">upload_file</span></button>
             <button type="button" class="action-icon-btn ${fav ? 'fav-active' : ''}" data-fav-id="${s.id}" title="Favorite"><span class="material-icons-round" style="font-size:1rem;">${fav ? 'favorite' : 'favorite_border'}</span></button>
             <button type="button" class="action-icon-btn" data-queue-id="${s.id}" title="Queue"><span class="material-icons-round" style="font-size:1rem;">playlist_add</span></button>
             <button type="button" class="action-icon-btn" data-pl-id="${s.id}" title="Playlist"><span class="material-icons-round" style="font-size:1rem;">library_add</span></button>
@@ -863,8 +845,7 @@
 
     if (currentView === 'library') {
       const list = getFilteredSongs();
-      const ready = countReadyTracks();
-      tracksSummary.textContent = `Showing ${list.length} of ${songs.length} Tamil tracks • ${ready} local audio ready • Drag & drop MP3s anywhere to import`;
+      tracksSummary.textContent = `Showing ${list.length} of ${songs.length} Tamil tracks`;
       renderSongCollection(songsContainer, list);
     } else if (currentView === 'favorites') {
       const list = state.favorites.map(getSong).filter(Boolean);
@@ -921,15 +902,12 @@
     document.getElementById('count-library').textContent = songs.length;
     document.getElementById('count-favorites').textContent = state.favorites.length;
     document.getElementById('count-recent').textContent = state.recent.length;
-    const readyEl = document.getElementById('local-audio-count');
-    if (readyEl) readyEl.textContent = `${countReadyTracks()} / ${songs.length} local ready`;
   }
 
   function renderStats() {
     const totalPlays = Object.values(state.playCounts).reduce((a, b) => a + b, 0);
     const mins = Math.round((state.listenSeconds || 0) / 60);
     document.getElementById('stat-total-tracks').textContent = songs.length;
-    document.getElementById('stat-ready-tracks').textContent = countReadyTracks();
     document.getElementById('stat-total-plays').textContent = totalPlays;
     document.getElementById('stat-listen-time').textContent = mins >= 60 ? `${(mins / 60).toFixed(1)}h` : `${mins}m`;
     document.getElementById('stat-favorites').textContent = state.favorites.length;
@@ -942,7 +920,7 @@
     renderSongCollection(document.getElementById('top-tracks-container'), top, {
       forceList: true,
       emptyTitle: 'No plays recorded yet',
-      emptyDesc: 'Import local MP3s and play songs to populate your top chart.'
+      emptyDesc: 'Play songs to populate your most-played chart.'
     });
   }
 
@@ -992,21 +970,10 @@
     }).join('');
   }
 
-  // Track Info & Local Audio / Stream Dialog
+  // Track Info Modal
   function openTrackInfoModal(song) {
     if (!song) return;
     const links = getOfficialLinks(song);
-    const srcType = getTrackSourceType(song.id);
-    const meta = indexedMeta.get(song.id);
-    const customUrl = customUrls[song.id] || '';
-    const statusLabel = srcType === 'indexeddb'
-      ? `Local MP3 Attached (${meta ? escapeHtml(meta.name) : 'Browser IndexedDB'})`
-      : srcType === 'url'
-      ? 'Custom Audio URL Configured'
-      : srcType === 'folder'
-      ? `Local File Found (music/${escapeHtml(song.slug)}.mp3)`
-      : 'No local MP3 attached yet';
-
     document.getElementById('info-dialog-title').textContent = song.title;
     document.getElementById('info-dialog-body').innerHTML = `
       <div style="display:grid;gap:0.75rem;font-size:0.86rem;">
@@ -1015,25 +982,6 @@
         <div><strong>Music Composer:</strong> ${escapeHtml(song.composer)}</div>
         <div><strong>Mood / Genre:</strong> ${escapeHtml(song.genre)}</div>
         <div><strong>Play Count:</strong> ${state.playCounts[song.id] || 0}</div>
-        <div class="info-box">
-          <div style="font-size:0.76rem;color:var(--text-secondary);margin-bottom:0.4rem;">Audio Status</div>
-          <div style="font-weight:600;color:${srcType !== 'none' ? 'var(--success)' : 'var(--accent)'};margin-bottom:0.65rem;">${statusLabel}</div>
-          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
-            <button type="button" class="pill-btn pill-btn-primary" id="modal-attach-mp3-btn">
-              <span class="material-icons-round" style="font-size:1rem;">upload_file</span>
-              <span>${srcType === 'indexeddb' ? 'Replace MP3' : 'Attach Your MP3'}</span>
-            </button>
-            ${srcType === 'indexeddb' ? `<button type="button" class="pill-btn" id="modal-remove-mp3-btn" style="color:var(--danger);">Remove Local MP3</button>` : ''}
-          </div>
-          <div style="margin-top:0.75rem;">
-            <label for="modal-audio-url-input" style="display:block;font-size:0.75rem;color:var(--text-secondary);margin-bottom:0.3rem;">Or paste your own direct MP3/audio stream URL (saved locally):</label>
-            <div style="display:flex;gap:0.4rem;">
-              <input type="url" id="modal-audio-url-input" class="azure-input" value="${escapeHtml(customUrl)}" placeholder="https://example.com/song.mp3">
-              <button type="button" class="pill-btn" id="modal-save-url-btn">Save</button>
-            </div>
-          </div>
-          <p style="margin:0.55rem 0 0;font-size:0.72rem;color:var(--text-muted);">Expected local filename: <code>music/${escapeHtml(song.slug)}.mp3</code></p>
-        </div>
         <div class="info-box">
           <div style="font-size:0.76rem;color:var(--text-secondary);margin-bottom:0.5rem;">Listen on Official Streaming Platforms</div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
@@ -1045,31 +993,6 @@
         </div>
       </div>
     `;
-
-    document.getElementById('modal-attach-mp3-btn').onclick = () => {
-      pendingAttachSongId = song.id;
-      document.getElementById('single-audio-input').click();
-    };
-    const remBtn = document.getElementById('modal-remove-mp3-btn');
-    if (remBtn) {
-      remBtn.onclick = async () => {
-        await removeAudioFileForTrack(song.id);
-        toast(`Removed local MP3 for "${song.title}"`, 'delete');
-        renderCounts();
-        renderCurrentView();
-        openTrackInfoModal(song);
-      };
-    }
-    document.getElementById('modal-save-url-btn').onclick = () => {
-      const val = document.getElementById('modal-audio-url-input').value.trim();
-      if (val) customUrls[song.id] = val;
-      else delete customUrls[song.id];
-      saveCustomUrls();
-      renderCounts();
-      renderCurrentView();
-      toast(val ? `Saved audio URL for "${song.title}"` : 'Cleared custom audio URL', 'link');
-      openTrackInfoModal(song);
-    };
     document.getElementById('info-copy-btn').onclick = () => {
       navigator.clipboard?.writeText(`${song.title} — ${song.artist} (${song.album}, ${song.year} • Music: ${song.composer})`)
         .then(() => toast('Track info copied!', 'content_copy'));
@@ -1084,12 +1007,12 @@
     const song = getSong(id);
     if (!song) return;
 
-    const src = getPlayableSrc(song);
-    if (currentId === id && !addToQueueSkip && src) {
+    if (currentId === id && !addToQueueSkip) {
       togglePlayback();
       return;
     }
 
+    ensureAudioContext();
     currentId = id;
     loopA = null;
     loopB = null;
@@ -1097,68 +1020,49 @@
     lyricsOffset = 0;
     lyricsOffsetLabel.hidden = true;
 
-    // Always sync UI, mood backdrop, and Tanglish lyrics even if user hasn't attached MP3 yet
+    audio.src = song.src;
+    audio.playbackRate = state.speed || 1;
+    audio.play().then(() => {
+      isPlaying = true;
+      updateTransportUI();
+    }).catch(err => {
+      console.warn('Playback deferred:', err);
+      isPlaying = false;
+      updateTransportUI();
+      toast(`Could not play "${song.title}"`, 'error');
+    });
+
+    isPlaying = true;
+    state.playCounts[id] = (state.playCounts[id] || 0) + 1;
+    state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 30);
+    saveState();
+
     footerTitle.textContent = song.title;
     footerArtist.textContent = `${song.artist} • ${song.album}`;
     miniTitle.textContent = song.title;
     miniArtist.textContent = song.artist;
     document.getElementById('zen-title').textContent = song.title;
     document.getElementById('zen-artist').textContent = `${song.artist} • ${song.album} (${song.year})`;
-    document.title = `${song.title} — ${song.artist} | Azure Tamil Pro`;
+    document.title = `${song.title} — ${song.artist} | Deva's Favorite Song Center`;
 
-    const grad = song.accent || 'linear-gradient(135deg, #0ea5e9, #6366f1)';
+    const grad = song.accent || 'linear-gradient(135deg, #f472b6, #e879f9)';
     footerArt.style.background = grad;
     miniArt.style.background = grad;
     document.getElementById('zen-art').style.background = grad;
     document.getElementById('ambient-bg').style.background = song.mood || '';
 
-    state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 30);
-    saveState();
-
     updateFavFooterUI();
+    updateTransportUI();
     renderCounts();
     renderCurrentView();
     updateMediaSession(song);
     fetchLyricsForTrack(song);
-
-    if (!src) {
-      audio.pause();
-      audio.removeAttribute('src');
-      isPlaying = false;
-      updateTransportUI();
-      toast(`No local MP3 attached for "${song.title}" — attach one or stream officially`, 'upload_file');
-      openTrackInfoModal(song);
-      return;
-    }
-
-    ensureAudioContext();
-    audio.src = src;
-    audio.playbackRate = state.speed || 1;
-    audio.play().then(() => {
-      isPlaying = true;
-      state.playCounts[id] = (state.playCounts[id] || 0) + 1;
-      saveState();
-      updateTransportUI();
-      renderCurrentView();
-    }).catch(err => {
-      console.warn('Playback deferred:', err);
-      isPlaying = false;
-      updateTransportUI();
-      toast(`Could not play "${song.title}" — check file or URL`, 'error');
-    });
-
-    announce(`Selected ${song.title} by ${song.artist}`);
+    announce(`Now playing ${song.title} by ${song.artist}`);
   }
 
   function togglePlayback() {
     if (currentId === -1) {
-      const firstReady = songs.find(s => isTrackReady(s.id)) || songs[0];
-      if (firstReady) playTrack(firstReady.id);
-      return;
-    }
-    const song = getSong(currentId);
-    if (!song || !getPlayableSrc(song)) {
-      openTrackInfoModal(song);
+      if (songs.length) playTrack(songs[0].id);
       return;
     }
     ensureAudioContext();
@@ -1561,17 +1465,22 @@
     const report = document.getElementById('verify-report');
     report.hidden = false;
     report.innerHTML = `<div class="stat-card"><p class="stat-label">Checking all ${songs.length} Tamil tracks...</p></div>`;
-    if (location.protocol !== 'file:') await probeLocalMusicFolder();
-
-    const ready = songs.filter(s => isTrackReady(s.id));
-    const missing = songs.filter(s => !isTrackReady(s.id));
-    report.innerHTML = `<div class="stat-card" style="border-color:${missing.length ? 'var(--accent)' : 'var(--success)'};">
-      <p style="margin:0 0 0.3rem;font-weight:700;color:${missing.length ? 'var(--accent)' : 'var(--success)'};">
-        ${ready.length}/${songs.length} tracks have local audio attached or ready
+    let ok = 0;
+    const failed = [];
+    for (const s of songs) {
+      try {
+        const res = await fetch(s.src, { method: 'HEAD' });
+        if (res.ok) ok++;
+        else failed.push(`${s.title} (HTTP ${res.status})`);
+      } catch {
+        failed.push(`${s.title} (fetch error)`);
+      }
+    }
+    report.innerHTML = `<div class="stat-card" style="border-color:${failed.length ? 'var(--danger)' : 'var(--success)'};">
+      <p style="margin:0 0 0.25rem;font-weight:700;color:${failed.length ? 'var(--danger)' : 'var(--success)'};">
+        ${ok}/${songs.length} tracks reachable &amp; ready to stream
       </p>
-      <p style="margin:0;font-size:0.78rem;color:var(--text-secondary);">
-        ${missing.length ? `Attach your own MP3s (or stream via official links) for: ${escapeHtml(missing.map(m => m.title).join(', '))}.` : 'All 19 tracks are ready for in-studio playback!'}
-      </p>
+      ${failed.length ? `<p style="margin:0;font-size:0.78rem;color:var(--text-secondary);">Issues: ${escapeHtml(failed.join(', '))}</p>` : '<p style="margin:0;font-size:0.78rem;color:var(--text-secondary);">Every single audio file returned HTTP 200 OK.</p>'}
     </div>`;
   }
 
@@ -1620,60 +1529,6 @@
       else if (nav.dataset.playlistId) switchView('playlist', nav.dataset.playlistId);
     });
 
-    // Local Audio Import Buttons
-    const triggerBulk = () => document.getElementById('bulk-audio-input').click();
-    const triggerFolder = () => document.getElementById('folder-audio-input').click();
-    ['topbar-import-btn', 'hero-import-btn', 'sidebar-import-btn'].forEach(id => {
-      const b = document.getElementById(id);
-      if (b) b.addEventListener('click', triggerBulk);
-    });
-    document.getElementById('sidebar-folder-btn').addEventListener('click', triggerFolder);
-
-    document.getElementById('bulk-audio-input').addEventListener('change', e => {
-      importAudioFiles(e.target.files);
-      e.target.value = '';
-    });
-    document.getElementById('folder-audio-input').addEventListener('change', e => {
-      importAudioFiles(e.target.files);
-      e.target.value = '';
-    });
-    document.getElementById('single-audio-input').addEventListener('change', async e => {
-      const file = e.target.files[0];
-      e.target.value = '';
-      if (!file || pendingAttachSongId === null) return;
-      const song = getSong(pendingAttachSongId);
-      pendingAttachSongId = null;
-      if (!song) return;
-      await saveAudioFileForTrack(song.id, file);
-      renderCounts();
-      renderCurrentView();
-      toast(`Attached "${file.name}" to "${song.title}"`, 'check_circle');
-      if (document.getElementById('info-dialog').open) openTrackInfoModal(song);
-    });
-
-    // Drag & Drop Overlay
-    let dragCounter = 0;
-    const dropOverlay = document.getElementById('drop-overlay');
-    window.addEventListener('dragenter', e => {
-      if (e.dataTransfer && Array.from(e.dataTransfer.types || []).includes('Files')) {
-        dragCounter++;
-        dropOverlay.hidden = false;
-      }
-    });
-    window.addEventListener('dragover', e => { e.preventDefault(); });
-    window.addEventListener('dragleave', () => {
-      dragCounter = Math.max(0, dragCounter - 1);
-      if (dragCounter === 0) dropOverlay.hidden = true;
-    });
-    window.addEventListener('drop', e => {
-      e.preventDefault();
-      dragCounter = 0;
-      dropOverlay.hidden = true;
-      if (e.dataTransfer && e.dataTransfer.files.length) {
-        importAudioFiles(e.dataTransfer.files);
-      }
-    });
-
     // Theme swatches
     document.querySelectorAll('.theme-swatch').forEach(b => {
       b.addEventListener('click', () => applyTheme(b.dataset.themePick));
@@ -1708,8 +1563,7 @@
     // Hero buttons
     document.getElementById('hero-play-btn').addEventListener('click', () => {
       const list = getFilteredSongs();
-      const target = list.find(s => isTrackReady(s.id)) || list[0];
-      if (target) playTrack(target.id, true);
+      if (list.length) playTrack(list[0].id, true);
     });
     document.getElementById('hero-shuffle-btn').addEventListener('click', () => {
       state.shuffle = true;
@@ -1731,13 +1585,6 @@
     // Delegated clicks
     document.body.addEventListener('click', e => {
       if (e.target.closest('[data-stop-prop]')) return;
-      const attachBtn = e.target.closest('[data-attach-id]');
-      if (attachBtn) {
-        e.stopPropagation();
-        pendingAttachSongId = Number(attachBtn.dataset.attachId);
-        document.getElementById('single-audio-input').click();
-        return;
-      }
       const favBtn = e.target.closest('[data-fav-id]');
       if (favBtn) { e.stopPropagation(); toggleFavorite(Number(favBtn.dataset.favId)); return; }
       const qBtn = e.target.closest('[data-queue-id]');
@@ -2181,12 +2028,6 @@
       reader.readAsText(file);
     });
     document.getElementById('verify-all-btn').addEventListener('click', runPlaybackSelfCheck);
-    document.getElementById('clear-local-audio-btn').addEventListener('click', async () => {
-      await clearAllStoredAudio();
-      renderCounts();
-      renderCurrentView();
-      toast('Cleared imported local MP3 files from browser storage', 'delete_sweep');
-    });
 
     // Global Keyboard Shortcuts
     window.addEventListener('keydown', e => {

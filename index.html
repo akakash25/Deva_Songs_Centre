@@ -9,28 +9,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=5">
+  <link rel="stylesheet" href="./css/styles.css?v=6">
 </head>
 <body>
   <a href="#main-heading" class="skip-link visually-hidden">Skip to music library</a>
   <div class="ambient-canvas" id="ambient-bg" aria-hidden="true"></div>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Hidden HTML5 Audio Engine & File Inputs -->
+  <!-- Hidden HTML5 Audio Engine & LRC File Input -->
   <audio id="audio-engine" preload="metadata"></audio>
-  <input type="file" id="bulk-audio-input" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" multiple hidden>
-  <input type="file" id="folder-audio-input" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" webkitdirectory directory multiple hidden>
-  <input type="file" id="single-audio-input" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac,.aac" hidden>
   <input type="file" id="lrc-file-input" accept=".lrc,.txt,text/plain" hidden>
-
-  <!-- Drag & Drop Audio Import Overlay -->
-  <div class="drop-overlay" id="drop-overlay" hidden>
-    <div class="drop-overlay-box">
-      <span class="material-icons-round" style="font-size: 3rem; color: var(--accent);">library_add</span>
-      <h2>Drop Your Own Tamil MP3 Files</h2>
-      <p>Files stay 100% private in your browser (IndexedDB) and auto-match to the 19 tracks by title.</p>
-    </div>
-  </div>
 
   <!-- First-Launch Welcome Splash -->
   <div id="intro-gate" class="intro-gate" role="region" aria-label="Welcome to Deva's Favorite Song Center">
@@ -109,21 +97,6 @@
       </div>
 
       <div class="nav-section" style="padding-top: 0.25rem;">
-        <p class="nav-label">Local Audio</p>
-        <div style="display: flex; flex-direction: column; gap: 0.35rem; padding: 0 0.5rem;">
-          <button type="button" class="pill-btn" id="sidebar-import-btn" style="justify-content: center; width: 100%; font-size: 0.76rem;">
-            <span class="material-icons-round" style="font-size: 1rem;">upload_file</span>
-            <span>Import MP3 Files</span>
-          </button>
-          <button type="button" class="pill-btn" id="sidebar-folder-btn" style="justify-content: center; width: 100%; font-size: 0.76rem;">
-            <span class="material-icons-round" style="font-size: 1rem;">folder_open</span>
-            <span>Import Folder</span>
-          </button>
-          <p id="local-audio-count" style="margin: 0.2rem 0.25rem 0; font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-mono);">0 / 19 local ready</p>
-        </div>
-      </div>
-
-      <div class="nav-section" style="padding-top: 0.25rem;">
         <p class="nav-label">Accent Theme</p>
         <div class="theme-swatches" role="group" aria-label="Choose accent theme">
           <button type="button" class="theme-swatch" data-theme-pick="blossom" aria-label="Pink Blossom theme" aria-pressed="true" style="background: linear-gradient(135deg, #f472b6, #e879f9);"></button>
@@ -163,10 +136,6 @@
         </div>
 
         <div class="topbar-actions">
-          <button type="button" class="pill-btn" id="topbar-import-btn" title="Import your own local MP3 files (stored privately in IndexedDB)">
-            <span class="material-icons-round" style="font-size: 1.05rem;">upload_file</span>
-            <span>Import MP3s</span>
-          </button>
           <button type="button" class="pill-btn" id="open-zen-btn" title="Full-Screen Focus Mode (F)">
             <span class="material-icons-round" style="font-size: 1.05rem;">fullscreen</span>
             <span>Zen Mode</span>
@@ -189,9 +158,9 @@
               <span class="material-icons-round" style="font-size: 0.95rem;">auto_awesome</span>
               <span>Curated Tamil Sanctuary</span>
             </span>
-            <h1 class="hero-title" id="main-heading" tabindex="-1">Azure Tamil Studio</h1>
+            <h1 class="hero-title" id="main-heading" tabindex="-1">Deva's Favorite Song Center</h1>
             <p class="hero-desc">
-              19 iconic Tamil melodies, romance, kuthu, and soulful classics with Tanglish synced karaoke lyrics, 5-band EQ, ambient focus mixer, and live visualizer. Drop your own MP3 files to play locally inside the studio, or launch any track on official streaming platforms.
+              19 curated Tamil melodies, romance, kuthu, and soulful classics with Tanglish synced karaoke lyrics, 5-band EQ, ambient focus mixer, and live visualizer.
             </p>
             <div class="hero-cta-row">
               <button type="button" class="pill-btn pill-btn-primary" id="hero-play-btn">
@@ -205,10 +174,6 @@
               <button type="button" class="pill-btn" id="hero-lyrics-btn">
                 <span class="material-icons-round">lyrics</span>
                 <span>Tanglish Lyrics</span>
-              </button>
-              <button type="button" class="pill-btn" id="hero-import-btn">
-                <span class="material-icons-round">library_add</span>
-                <span>Add Local MP3s</span>
               </button>
             </div>
           </div>
@@ -233,7 +198,6 @@
               <option value="artist">Singer A–Z</option>
               <option value="year">Year (Newest)</option>
               <option value="plays">Most Played</option>
-              <option value="ready">Local Ready First</option>
             </select>
             <button type="button" class="icon-btn-sm" id="layout-toggle-btn" aria-label="Toggle grid or list view" title="Switch Grid/List view">
               <span class="material-icons-round" id="layout-toggle-icon" style="font-size: 1.1rem;">view_list</span>
@@ -277,7 +241,6 @@
         <p style="margin: 0 0 1.25rem; font-size: 0.875rem; color: var(--text-secondary);">Tracked privately in your browser via localStorage &amp; IndexedDB. Export anytime to back up your playlists, favorites, custom stream URLs, and Tanglish lyrics.</p>
         <div class="stats-grid">
           <div class="stat-card"><p class="stat-label">Library Tracks</p><p class="stat-value" id="stat-total-tracks">19</p></div>
-          <div class="stat-card"><p class="stat-label">Local Audio Ready</p><p class="stat-value" id="stat-ready-tracks">0</p></div>
           <div class="stat-card"><p class="stat-label">Total Plays</p><p class="stat-value" id="stat-total-plays">0</p></div>
           <div class="stat-card"><p class="stat-label">Listening Time</p><p class="stat-value" id="stat-listen-time">0m</p></div>
           <div class="stat-card"><p class="stat-label">Favorites</p><p class="stat-value" id="stat-favorites">0</p></div>
@@ -296,10 +259,6 @@
           <button type="button" class="pill-btn" id="verify-all-btn">
             <span class="material-icons-round">fact_check</span>
             <span>Run Playback Self-Check</span>
-          </button>
-          <button type="button" class="pill-btn" id="clear-local-audio-btn" style="color: var(--danger);">
-            <span class="material-icons-round">delete_sweep</span>
-            <span>Clear Imported MP3s</span>
           </button>
         </div>
         <div id="verify-report" style="margin-bottom: 1.25rem;" hidden></div>
@@ -718,8 +677,8 @@
 
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script src="./js/tanglish.js?v=5"></script>
-  <script src="./js/songs.js?v=5"></script>
-  <script src="./js/app.js?v=5"></script>
+  <script src="./js/tanglish.js?v=6"></script>
+  <script src="./js/songs.js?v=6"></script>
+  <script src="./js/app.js?v=6"></script>
 </body>
 </html>
