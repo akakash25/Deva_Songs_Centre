@@ -34,6 +34,7 @@
     playCounts: {},
     listenSeconds: 0,
     theme: 'blossom',
+    themeVersion: 2,
     layout: 'grid',
     vizMode: 'bars',
     volume: 0.8,
@@ -48,6 +49,11 @@
 
   let state = loadJSON(STORAGE_KEY, defaultState);
   state = { ...defaultState, ...state };
+  if ((state.themeVersion || 0) < 2) {
+    state.theme = 'blossom';
+    state.themeVersion = 2;
+    saveState();
+  }
   if (!Array.isArray(state.playlists)) state.playlists = defaultState.playlists;
   if (!Array.isArray(state.favorites)) state.favorites = [];
   if (!Array.isArray(state.recent)) state.recent = [];

@@ -16,7 +16,7 @@ window.AZURE_SONGS = [
     src: "./music/nenjukulla-nee.mp3",
     slug: "nenjukulla-nee",
     accent: "linear-gradient(135deg, #0ea5e9, #6366f1)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(14,165,233,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(14,165,233,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 1,
@@ -29,7 +29,7 @@ window.AZURE_SONGS = [
     src: "./music/pattampoochi.mp3",
     slug: "pattampoochi",
     accent: "linear-gradient(135deg, #ec4899, #8b5cf6)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(236,72,153,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(139,92,246,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(236,72,153,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(139,92,246,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 2,
@@ -42,7 +42,7 @@ window.AZURE_SONGS = [
     src: "./music/aadungada.mp3",
     slug: "aadungada",
     accent: "linear-gradient(135deg, #f97316, #ef4444)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(249,115,22,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(239,68,68,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(249,115,22,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(239,68,68,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 3,
@@ -55,7 +55,7 @@ window.AZURE_SONGS = [
     src: "./music/vaa-senthaazhini.mp3",
     slug: "vaa-senthaazhini",
     accent: "linear-gradient(135deg, #06b6d4, #3b82f6)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(6,182,212,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(59,130,246,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(6,182,212,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(59,130,246,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 4,
@@ -68,7 +68,7 @@ window.AZURE_SONGS = [
     src: "./music/sidu-sidu.mp3",
     slug: "sidu-sidu",
     accent: "linear-gradient(135deg, #10b981, #06b6d4)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(16,185,129,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(6,182,212,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(16,185,129,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(6,182,212,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 5,
@@ -81,7 +81,7 @@ window.AZURE_SONGS = [
     src: "./music/kadhal-aasai.mp3",
     slug: "kadhal-aasai",
     accent: "linear-gradient(135deg, #f43f5e, #fb923c)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(244,63,94,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(251,146,60,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(244,63,94,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(251,146,60,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 6,
@@ -94,7 +94,7 @@ window.AZURE_SONGS = [
     src: "./music/venmathi-venmathiye.mp3",
     slug: "venmathi-venmathiye",
     accent: "linear-gradient(135deg, #6366f1, #a855f7)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(99,102,241,0.24), transparent 45%), radial-gradient(circle at 85% 95%, rgba(168,85,247,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(99,102,241,0.24), transparent 45%), radial-gradient(circle at 85% 95%, rgba(168,85,247,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 7,
@@ -107,7 +107,7 @@ window.AZURE_SONGS = [
     src: "./music/kan-irandil.mp3",
     slug: "kan-irandil",
     accent: "linear-gradient(135deg, #14b8a6, #6366f1)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(20,184,166,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(20,184,166,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 8,
@@ -120,7 +120,7 @@ window.AZURE_SONGS = [
     src: "./music/yaaro-en-nenjai.mp3",
     slug: "yaaro-en-nenjai",
     accent: "linear-gradient(135deg, #3b82f6, #1d4ed8)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(59,130,246,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(29,78,216,0.2), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(59,130,246,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(29,78,216,0.2), transparent 45%), var(--bg-base)"
   },
   {
     id: 9,
@@ -133,7 +133,7 @@ window.AZURE_SONGS = [
     src: "./music/kannu-rendum-ranga-raattinam.mp3",
     slug: "kannu-rendum-ranga-raattinam",
     accent: "linear-gradient(135deg, #d946ef, #6366f1)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(217,70,239,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(217,70,239,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(99,102,241,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 10,
@@ -146,7 +146,7 @@ window.AZURE_SONGS = [
     src: "./music/venmegam.mp3",
     slug: "venmegam",
     accent: "linear-gradient(135deg, #38bdf8, #818cf8)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(56,189,248,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(129,140,248,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(56,189,248,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(129,140,248,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 11,
@@ -159,7 +159,7 @@ window.AZURE_SONGS = [
     src: "./music/aagayam-theepidicha.mp3",
     slug: "aagayam-theepidicha",
     accent: "linear-gradient(135deg, #f59e0b, #ef4444)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(245,158,11,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(239,68,68,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(245,158,11,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(239,68,68,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 12,
@@ -172,7 +172,7 @@ window.AZURE_SONGS = [
     src: "./music/aanaalum-indha-mayakkam.mp3",
     slug: "aanaalum-indha-mayakkam",
     accent: "linear-gradient(135deg, #22d3ee, #0ea5e9)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(34,211,238,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(14,165,233,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(34,211,238,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(14,165,233,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 13,
@@ -185,7 +185,7 @@ window.AZURE_SONGS = [
     src: "./music/kurumugil.mp3",
     slug: "kurumugil",
     accent: "linear-gradient(135deg, #a855f7, #ec4899)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(168,85,247,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(236,72,153,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(168,85,247,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(236,72,153,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 14,
@@ -198,7 +198,7 @@ window.AZURE_SONGS = [
     src: "./music/enthaaraa-enthaaraa.mp3",
     slug: "enthaaraa-enthaaraa",
     accent: "linear-gradient(135deg, #34d399, #10b981)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(52,211,153,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(16,185,129,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(52,211,153,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(16,185,129,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 15,
@@ -211,7 +211,7 @@ window.AZURE_SONGS = [
     src: "./music/aval.mp3",
     slug: "aval",
     accent: "linear-gradient(135deg, #fb7185, #c084fc)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(251,113,133,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(192,132,252,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(251,113,133,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(192,132,252,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 16,
@@ -224,7 +224,7 @@ window.AZURE_SONGS = [
     src: "./music/aathadi-aathadi.mp3",
     slug: "aathadi-aathadi",
     accent: "linear-gradient(135deg, #0ea5e9, #14b8a6)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(14,165,233,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(20,184,166,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(14,165,233,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(20,184,166,0.18), transparent 45%), var(--bg-base)"
   },
   {
     id: 17,
@@ -237,7 +237,7 @@ window.AZURE_SONGS = [
     src: "./music/thiruvizhannu-vandha.mp3",
     slug: "thiruvizhannu-vandha",
     accent: "linear-gradient(135deg, #f97316, #facc15)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(249,115,22,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(250,204,21,0.16), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(249,115,22,0.22), transparent 45%), radial-gradient(circle at 85% 95%, rgba(250,204,21,0.16), transparent 45%), var(--bg-base)"
   },
   {
     id: 18,
@@ -250,6 +250,6 @@ window.AZURE_SONGS = [
     src: "./music/vizhi-moodi-yosithal.mp3",
     slug: "vizhi-moodi-yosithal",
     accent: "linear-gradient(135deg, #818cf8, #38bdf8)",
-    mood: "radial-gradient(circle at 20% 0%, rgba(129,140,248,0.24), transparent 45%), radial-gradient(circle at 85% 95%, rgba(56,189,248,0.18), transparent 45%), #1a0917"
+    mood: "radial-gradient(circle at 20% 0%, rgba(129,140,248,0.24), transparent 45%), radial-gradient(circle at 85% 95%, rgba(56,189,248,0.18), transparent 45%), var(--bg-base)"
   }
 ];
