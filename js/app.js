@@ -34,7 +34,7 @@
     playCounts: {},
     listenSeconds: 0,
     theme: 'blossom',
-    themeVersion: 2,
+    themeVersion: 3,
     layout: 'grid',
     vizMode: 'bars',
     volume: 0.8,
@@ -49,9 +49,10 @@
 
   const rawState = loadJSON(STORAGE_KEY, null);
   let state = { ...defaultState, ...(rawState || {}) };
-  if (!rawState || (rawState.themeVersion || 0) < 2) {
+  if (!rawState || (rawState.themeVersion || 0) < 3) {
     state.theme = 'blossom';
-    state.themeVersion = 2;
+    state.themeVersion = 3;
+    state.splashDismissed = false;
     saveState();
   }
   if (!Array.isArray(state.playlists)) state.playlists = defaultState.playlists;
@@ -78,10 +79,11 @@
   let prevVolume = state.volume || 0.8;
   let pendingAttachSongId = null;
 
-  // Local Audio Readiness Maps
+  // Local & GitHub-Hosted Audio Readiness Maps
   const indexedBlobUrls = new Map(); // songId -> objectURL
   const indexedMeta = new Map();     // songId -> { name, size }
-  const folderReadySet = new Set();  // songId whose ./music/<slug>.mp3 exists locally
+  const folderReadySet = new Set();  // songId whose ./music/... file exists
+  const folderSrcMap = new Map();    // songId -> resolved relative path in ./music/
 
   // Lyrics State
   let rawLyricsSynced = '';
@@ -241,6 +243,7 @@
   function getPlayableSrc(song) {
     if (indexedBlobUrls.has(song.id)) return indexedBlobUrls.get(song.id);
     if (customUrls[song.id]) return customUrls[song.id];
+    if (folderSrcMap.has(song.id)) return folderSrcMap.get(song.id);
     if (folderReadySet.has(song.id)) return song.src;
     return null;
   }
@@ -423,12 +426,41 @@
 
   async function probeLocalMusicFolder() {
     if (location.protocol === 'file:') return;
+
+    // 1. Direct slug probe (./music/<slug>.mp3)
     await Promise.all(songs.map(async s => {
       try {
         const res = await fetch(s.src, { method: 'HEAD' });
-        if (res.ok) folderReadySet.add(s.id);
+        if (res.ok) {
+          folderReadySet.add(s.id);
+          folderSrcMap.set(s.id, s.src);
+        }
       } catch {}
     }));
+
+    // 2. Auto-discover any audio files uploaded to music/ in the GitHub repo
+    try {
+      const ghMatch = location.hostname.match(/^([^.]+)\.github\.io$/);
+      const owner = ghMatch ? ghMatch[1] : 'akakash25';
+      const pathParts = location.pathname.split('/').filter(Boolean);
+      const repo = (ghMatch && pathParts[0]) ? pathParts[0] : 'Deva_Songs_Centre';
+      const apiRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/music`);
+      if (apiRes.ok) {
+        const items = await apiRes.json();
+        if (Array.isArray(items)) {
+          for (const item of items) {
+            if (item.type !== 'file') continue;
+            if (!/\.(mp3|m4a|wav|ogg|flac|aac)$/i.test(item.name)) continue;
+            const target = matchFileToSong(item.name);
+            if (target && !folderSrcMap.has(target.id)) {
+              folderReadySet.add(target.id);
+              folderSrcMap.set(target.id, `./music/${encodeURIComponent(item.name)}`);
+            }
+          }
+        }
+      }
+    } catch {}
+
     renderCounts();
     renderCurrentView();
   }
