@@ -33,7 +33,7 @@
     recent: [],
     playCounts: {},
     listenSeconds: 0,
-    theme: 'azure',
+    theme: 'blossom',
     layout: 'grid',
     vizMode: 'bars',
     volume: 0.8,
