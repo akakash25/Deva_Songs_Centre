@@ -511,10 +511,28 @@
 
     document.getElementById('layout-toggle-icon').textContent = state.layout === 'grid' ? 'view_list' : 'grid_view';
 
-    if (state.splashDismissed) {
-      const g = document.getElementById('intro-gate');
-      if (g) g.remove();
-    }
+    // Adaptive Device Layout: open right studio panel on laptop/desktop, keep closed on phone/tablet
+    const syncResponsivePanel = () => {
+      const isLaptop = window.innerWidth > 1120;
+      appShell.classList.toggle('panel-open', isLaptop);
+      const tbtn = document.getElementById('toggle-panel-btn');
+      if (tbtn) {
+        tbtn.classList.toggle('active', isLaptop);
+        tbtn.setAttribute('aria-pressed', String(isLaptop));
+      }
+    };
+    syncResponsivePanel();
+    window.addEventListener('resize', () => {
+      if (window.innerWidth <= 1120 && appShell.classList.contains('panel-open')) {
+        // Keep user-opened drawer if they tapped it, or close only on orientation change to desktop/mobile
+      }
+    });
+
+    // Dynamic Birthday Greeting
+    const hr = new Date().getHours();
+    const part = hr < 12 ? 'Good Morning' : (hr < 17 ? 'Good Afternoon' : 'Good Evening');
+    const greetEl = document.getElementById('hero-greeting');
+    if (greetEl) greetEl.textContent = `${part}, Deva 💖 • Happy Birthday!`;
 
     await loadStoredAudioFiles();
     renderGenreChips();
@@ -1132,12 +1150,22 @@
   function updateShuffleUI() {
     shuffleBtn.setAttribute('aria-pressed', String(state.shuffle));
     shuffleBtn.classList.toggle('active', state.shuffle);
+    const zs = document.getElementById('zen-shuffle-btn');
+    if (zs) {
+      zs.setAttribute('aria-pressed', String(state.shuffle));
+      zs.classList.toggle('active', state.shuffle);
+    }
   }
 
   function updateRepeatUI() {
-    repeatIcon.textContent = state.repeat === 'one' ? 'repeat_one' : 'repeat';
+    const icon = state.repeat === 'one' ? 'repeat_one' : 'repeat';
+    repeatIcon.textContent = icon;
     repeatBtn.classList.toggle('active', state.repeat !== 'off');
     repeatBtn.setAttribute('aria-label', `Repeat mode: ${state.repeat}`);
+    const zr = document.getElementById('zen-repeat-btn');
+    const zri = document.getElementById('zen-repeat-icon');
+    if (zri) zri.textContent = icon;
+    if (zr) zr.classList.toggle('active', state.repeat !== 'off');
   }
 
   function updateVolumeIcon() {
@@ -1495,20 +1523,73 @@
     toast(state.tanglishMode ? 'Lyrics mode: Tanglish' : 'Lyrics mode: Original Script', 'translate');
   }
 
+  // Pink & Gold Birthday Confetti Burst
+  function launchBirthdayConfetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = document.getElementById('confetti-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const colors = ['#ec4899', '#f472b6', '#e879f9', '#fb7185', '#fbbf24', '#ffffff'];
+    const pieces = Array.from({ length: 85 }, () => ({
+      x: canvas.width * (0.2 + Math.random() * 0.6),
+      y: canvas.height * 0.48,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -6 - Math.random() * 11,
+      size: 5 + Math.random() * 6,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.25,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      life: 1
+    }));
+    let frame = 0;
+    function tick() {
+      frame++;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      let alive = false;
+      for (const p of pieces) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.32;
+        p.vx *= 0.99;
+        p.rot += p.vrot;
+        if (frame > 45) p.life -= 0.02;
+        if (p.life > 0 && p.y < canvas.height + 20) {
+          alive = true;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life);
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        }
+      }
+      if (alive && frame < 140) requestAnimationFrame(tick);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+    requestAnimationFrame(tick);
+  }
+
   // Event Binding
   function bindEvents() {
-    // Splash
+    // Birthday Intro Splash (stays on every visit; fades out when opened)
+    const gate = document.getElementById('intro-gate');
     const enterBtn = document.getElementById('enter-app-btn');
-    if (enterBtn) {
+    if (enterBtn && gate) {
       enterBtn.addEventListener('click', () => {
         ensureAudioContext();
-        state.splashDismissed = true;
-        saveState();
-        const gate = document.getElementById('intro-gate');
-        if (gate) {
-          gate.classList.add('hidden-gate');
-          setTimeout(() => gate.remove(), 460);
-        }
+        launchBirthdayConfetti();
+        gate.classList.add('hidden-gate');
+        toast("Happy Birthday, Deva! Enjoy your songs 💖", 'cake');
+      });
+    }
+    const replayIntroBtn = document.getElementById('replay-intro-btn');
+    if (replayIntroBtn && gate) {
+      replayIntroBtn.addEventListener('click', () => {
+        sidebar.classList.remove('mobile-open');
+        gate.classList.remove('hidden-gate');
       });
     }
 
@@ -1572,6 +1653,61 @@
       playNext();
     });
     document.getElementById('hero-lyrics-btn').addEventListener('click', () => switchPanel('lyrics'));
+    document.getElementById('hero-surprise-btn').addEventListener('click', () => {
+      if (!songs.length) return;
+      const pick = songs[Math.floor(Math.random() * songs.length)];
+      playTrack(pick.id, true);
+      toast(`Surprise pick for Deva: "${pick.title}" ✨`, 'celebration');
+    });
+
+    // Mobile Bottom Navigation & Mini-Player Tap-to-Expand
+    const mNav = document.getElementById('mobile-bottom-nav');
+    if (mNav) {
+      mNav.addEventListener('click', e => {
+        const btn = e.target.closest('[data-mnav]');
+        if (!btn) return;
+        const target = btn.dataset.mnav;
+        mNav.querySelectorAll('.mobile-nav-item').forEach(b => b.classList.toggle('active', b === btn));
+        if (target === 'library') {
+          appShell.classList.remove('panel-open');
+          switchView('library');
+          document.getElementById('main-content').scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (target === 'search') {
+          appShell.classList.remove('panel-open');
+          switchView('library');
+          searchInput.focus();
+          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else if (target === 'favorites') {
+          appShell.classList.remove('panel-open');
+          switchView('favorites');
+        } else if (target === 'studio') {
+          if (appShell.classList.contains('panel-open')) {
+            appShell.classList.remove('panel-open');
+          } else {
+            switchPanel('lyrics');
+          }
+        }
+      });
+    }
+    const playerNowTap = document.getElementById('player-now-tap');
+    if (playerNowTap) {
+      playerNowTap.addEventListener('click', e => {
+        if (window.innerWidth <= 820 && !e.target.closest('button')) {
+          document.getElementById('zen-dialog').showModal();
+        }
+      });
+    }
+    const closePanelBtn = document.getElementById('close-panel-btn');
+    if (closePanelBtn) {
+      closePanelBtn.addEventListener('click', () => {
+        appShell.classList.remove('panel-open');
+        const tbtn = document.getElementById('toggle-panel-btn');
+        if (tbtn) {
+          tbtn.classList.remove('active');
+          tbtn.setAttribute('aria-pressed', 'false');
+        }
+      });
+    }
 
     // Visualizer chips
     document.querySelectorAll('[data-viz]').forEach(b => {
@@ -1649,6 +1785,7 @@
       saveState();
       toast(state.shuffle ? 'Shuffle enabled' : 'Shuffle disabled', 'shuffle');
     });
+    document.getElementById('zen-shuffle-btn').addEventListener('click', () => shuffleBtn.click());
 
     repeatBtn.addEventListener('click', () => {
       state.repeat = state.repeat === 'off' ? 'all' : (state.repeat === 'all' ? 'one' : 'off');
@@ -1656,28 +1793,51 @@
       saveState();
       toast(`Repeat: ${state.repeat}`, 'repeat');
     });
+    document.getElementById('zen-repeat-btn').addEventListener('click', () => repeatBtn.click());
 
     footerFavBtn.addEventListener('click', () => {
       if (currentId >= 0) toggleFavorite(currentId);
     });
 
     // Audio Events
+    const zenSeek = document.getElementById('zen-seek-slider');
+    const zenTimeCur = document.getElementById('zen-time-current');
+    const zenTimeDur = document.getElementById('zen-time-duration');
+    const miniProgFill = document.getElementById('mobile-mini-progress-fill');
+
     audio.addEventListener('loadedmetadata', () => {
       durationMap[currentId] = audio.duration;
-      timeDuration.textContent = fmtTime(audio.duration);
+      const durStr = fmtTime(audio.duration);
+      timeDuration.textContent = durStr;
+      if (zenTimeDur) zenTimeDur.textContent = durStr;
     });
     audio.addEventListener('timeupdate', () => {
       if (Number.isFinite(audio.duration) && audio.duration > 0) {
         const pct = (audio.currentTime / audio.duration) * 100;
+        const curStr = fmtTime(audio.currentTime);
         seekSlider.value = pct;
         syncSliderFill(seekSlider);
-        timeCurrent.textContent = fmtTime(audio.currentTime);
+        timeCurrent.textContent = curStr;
+        if (zenSeek) {
+          zenSeek.value = pct;
+          syncSliderFill(zenSeek);
+        }
+        if (zenTimeCur) zenTimeCur.textContent = curStr;
+        if (miniProgFill) miniProgFill.style.width = `${pct}%`;
         if (loopA !== null && loopB !== null && audio.currentTime >= loopB) {
           audio.currentTime = loopA;
         }
       }
       updateActiveLyricLine();
     });
+    if (zenSeek) {
+      zenSeek.addEventListener('input', () => {
+        syncSliderFill(zenSeek);
+        if (Number.isFinite(audio.duration) && audio.duration > 0) {
+          audio.currentTime = (zenSeek.value / 100) * audio.duration;
+        }
+      });
+    }
     audio.addEventListener('ended', () => {
       if (state.repeat === 'one') {
         audio.currentTime = 0;
