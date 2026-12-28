@@ -546,8 +546,10 @@
     bindEvents();
     startVisualizerLoop();
 
-    // Non-blocking check for user's local ./music/<slug>.mp3 files
-    probeLocalMusicFolder();
+    // Warm up the first track metadata without flooding bandwidth
+    if (songs.length && location.protocol !== 'file:') {
+      preloadTrack(songs[0]);
+    }
 
     setInterval(() => {
       if (isPlaying && !audio.paused) {
@@ -1027,6 +1029,30 @@
     if (!dlg.open) dlg.showModal();
   }
 
+  // Smart Background Preloader for instant next-song playback
+  const preloader = new Audio();
+  preloader.preload = 'auto';
+  let retriedTrackId = -1;
+
+  function preloadTrack(song) {
+    if (!song || !song.src) return;
+    if (preloader.dataset.src === song.src) return;
+    preloader.dataset.src = song.src;
+    preloader.src = song.src;
+  }
+
+  function preloadNextSong() {
+    if (!songs.length) return;
+    if (queue.length > 0) {
+      const qSong = getSong(queue[0]);
+      if (qSong) preloadTrack(qSong);
+      return;
+    }
+    const idx = songs.findIndex(s => s.id === currentId);
+    const next = songs[(idx + 1) % songs.length];
+    if (next) preloadTrack(next);
+  }
+
   // Playback Core
   function playTrack(id, addToQueueSkip = false) {
     const song = getSong(id);
@@ -1039,6 +1065,7 @@
 
     ensureAudioContext(song.src, true);
     currentId = id;
+    retriedTrackId = -1;
     loopA = null;
     loopB = null;
     updateABUI();
@@ -1047,15 +1074,21 @@
 
     audio.src = song.src;
     audio.playbackRate = state.speed || 1;
-    audio.play().then(() => {
-      isPlaying = true;
-      updateTransportUI();
-    }).catch(err => {
-      console.warn('Playback deferred:', err);
-      isPlaying = false;
-      updateTransportUI();
-      toast(`Could not play "${song.title}"`, 'error');
-    });
+    audio.load();
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise.then(() => {
+        if (currentId !== id) return;
+        isPlaying = true;
+        updateTransportUI();
+        preloadNextSong();
+      }).catch(err => {
+        if (currentId !== id || (err && err.name === 'AbortError')) return;
+        console.warn('Playback deferred:', err);
+        isPlaying = false;
+        updateTransportUI();
+      });
+    }
 
     isPlaying = true;
     state.playCounts[id] = (state.playCounts[id] || 0) + 1;
@@ -1854,13 +1887,30 @@
         playNext();
       }
     });
+    audio.addEventListener('waiting', () => {
+      if (isPlaying) document.getElementById('footer-art-icon').textContent = 'hourglass_top';
+    });
+    audio.addEventListener('playing', () => {
+      isPlaying = true;
+      updateTransportUI();
+      preloadNextSong();
+    });
     audio.addEventListener('error', () => {
       const s = getSong(currentId);
-      if (s && audio.getAttribute('src')) {
-        isPlaying = false;
-        updateTransportUI();
-        toast(`Could not load audio for "${s.title}"`, 'error');
+      if (!s || !audio.getAttribute('src')) return;
+      if (retriedTrackId !== s.id) {
+        retriedTrackId = s.id;
+        setTimeout(() => {
+          if (currentId !== s.id) return;
+          audio.src = `${s.src}?retry=${Date.now()}`;
+          audio.load();
+          audio.play().catch(() => {});
+        }, 400);
+        return;
       }
+      isPlaying = false;
+      updateTransportUI();
+      toast(`Network slow for "${s.title}" — tap Play to retry`, 'error');
     });
 
     seekSlider.addEventListener('input', () => {
