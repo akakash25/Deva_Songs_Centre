@@ -9,7 +9,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
-  <link rel="stylesheet" href="./css/styles.css?v=8">
+  <meta name="theme-color" content="#ec4899">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/styles.css?v=9">
 </head>
 <body>
   <a href="#main-heading" class="skip-link visually-hidden">Skip to music library</a>
@@ -78,6 +81,11 @@
           <span>Favorites</span>
           <span class="nav-count" id="count-favorites">0</span>
         </button>
+        <button type="button" class="nav-btn" data-view="offline" id="sidebar-offline-btn">
+          <span class="material-icons-round">offline_pin</span>
+          <span>Offline Vault</span>
+          <span class="nav-count" id="count-offline">0</span>
+        </button>
         <button type="button" class="nav-btn" data-view="recent">
           <span class="material-icons-round">history</span>
           <span>Recently Played</span>
@@ -94,6 +102,10 @@
         <button type="button" class="nav-btn" id="replay-intro-btn">
           <span class="material-icons-round">cake</span>
           <span>Replay Birthday Intro</span>
+        </button>
+        <button type="button" class="nav-btn" id="install-pwa-btn" hidden>
+          <span class="material-icons-round">install_mobile</span>
+          <span>Install App</span>
         </button>
       </nav>
 
@@ -147,6 +159,14 @@
         </div>
 
         <div class="topbar-actions">
+          <button type="button" class="pill-btn" id="topbar-install-btn" hidden title="Install as an app on your phone or laptop">
+            <span class="material-icons-round" style="font-size: 1.05rem;">install_mobile</span>
+            <span>Install App</span>
+          </button>
+          <button type="button" class="pill-btn" id="offline-mode-btn" aria-pressed="false" title="Switch to Offline Mode (O)">
+            <span class="material-icons-round" id="offline-mode-icon" style="font-size: 1.05rem;">cloud_off</span>
+            <span id="offline-mode-label">Offline Mode</span>
+          </button>
           <button type="button" class="pill-btn" id="open-zen-btn" title="Full-Screen Focus Mode (F)">
             <span class="material-icons-round" style="font-size: 1.05rem;">fullscreen</span>
             <span>Zen Mode</span>
@@ -248,6 +268,59 @@
           </div>
         </div>
         <div id="collection-container" class="songs-grid"></div>
+      </section>
+
+      <!-- Dedicated Clean Offline Vault View -->
+      <section id="view-offline" hidden>
+        <div class="offline-hero-card">
+          <div class="offline-hero-top">
+            <div>
+              <span class="offline-status-pill" id="offline-status-pill">
+                <span class="material-icons-round" style="font-size: 0.95rem;">offline_pin</span>
+                <span id="offline-status-text">Offline Vault</span>
+              </span>
+              <h2 class="offline-title">Offline Music Vault</h2>
+              <p class="offline-desc" id="offline-desc">
+                Songs saved here are stored inside your app storage so you can play them anytime without internet or when your network is slow.
+              </p>
+            </div>
+            <div class="offline-cta-group">
+              <button type="button" class="pill-btn pill-btn-primary" id="exit-offline-btn" hidden>
+                <span class="material-icons-round">wifi</span>
+                <span>Exit Offline Mode</span>
+              </button>
+              <button type="button" class="pill-btn" id="offline-download-all-btn">
+                <span class="material-icons-round">download_for_offline</span>
+                <span>Download All</span>
+              </button>
+              <button type="button" class="pill-btn" id="offline-clear-all-btn" style="color: var(--danger);">
+                <span class="material-icons-round">delete_sweep</span>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+          <div class="offline-meter-wrap">
+            <div class="offline-meter-labels">
+              <span id="offline-meter-count">0 / 19 songs saved</span>
+              <span id="offline-meter-size">0 MB used</span>
+            </div>
+            <div class="offline-meter-bar"><div class="offline-meter-fill" id="offline-meter-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="offline-section-head">
+          <h3>Saved for Offline Playback</h3>
+          <span class="badge-mini" id="offline-saved-badge">0 ready</span>
+        </div>
+        <div id="offline-saved-container" class="songs-grid"></div>
+
+        <div id="offline-available-wrap" style="margin-top: 1.5rem;" hidden>
+          <div class="offline-section-head">
+            <h3>Available to Download (Requires Internet)</h3>
+            <span class="badge-mini" id="offline-missing-badge">0</span>
+          </div>
+          <div id="offline-available-container" class="songs-grid"></div>
+        </div>
       </section>
 
       <!-- Listening Stats View -->
@@ -561,6 +634,10 @@
         <span class="material-icons-round">favorite</span>
         <span>Liked</span>
       </button>
+      <button type="button" class="mobile-nav-item" data-mnav="offline">
+        <span class="material-icons-round">offline_pin</span>
+        <span>Offline</span>
+      </button>
       <button type="button" class="mobile-nav-item" data-mnav="studio">
         <span class="material-icons-round">lyrics</span>
         <span>Studio</span>
@@ -724,8 +801,8 @@
 
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-  <script src="./js/tanglish.js?v=8"></script>
-  <script src="./js/songs.js?v=8"></script>
-  <script src="./js/app.js?v=8"></script>
+  <script src="./js/tanglish.js?v=9"></script>
+  <script src="./js/songs.js?v=9"></script>
+  <script src="./js/app.js?v=9"></script>
 </body>
 </html>
